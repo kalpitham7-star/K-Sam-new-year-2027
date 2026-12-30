@@ -3,41 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year, K-Sam ✨</title>
+  <title>Happy New Year, K-Sam</title>
   <style>
     :root {
-      --bg-1: #ff4ecd;
-      --bg-2: #7b2cbf;
-      --bg-3: #00bbf9;
-      --bg-4: #ff9e00;
-      --card-bg: rgba(20, 14, 42, 0.78);
-      --card-border: rgba(255, 255, 255, 0.22);
-      --text: #fff9ff;
-      --muted: rgba(255, 240, 255, 0.85);
-      --accent-1: #ff5d8f;
-      --accent-2: #ff9e00;
+      --bg-1: #23134e;
+      --bg-2: #5b227d;
+      --bg-3: #d64582;
+      --card: #18102d;
+      --text: #fff8fc;
+      --muted: #f2d9ee;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      margin: 0;
       min-height: 100dvh;
       display: grid;
       place-items: center;
-      padding: 20px;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      padding: 18px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-4));
-      background-size: 320% 320%;
-      animation: bgShift 14s ease infinite;
-    }
-
-    @keyframes bgShift {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 122, 182, 0.55), transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(92, 214, 255, 0.36), transparent 45%),
+        radial-gradient(circle at 50% 96%, rgba(255, 168, 66, 0.45), transparent 52%),
+        linear-gradient(155deg, var(--bg-1), var(--bg-2) 52%, var(--bg-3));
+      overflow-x: hidden;
+      position: relative;
     }
 
     #sparkles {
@@ -49,20 +45,19 @@
       z-index: 0;
     }
 
-    .deck {
+    .card {
       position: relative;
       z-index: 1;
-      width: min(440px, 100%);
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      border-radius: 28px;
-      padding: 22px 22px 24px;
+      width: 100%;
+      max-width: 405px;
+      border-radius: 30px;
+      padding: 22px 20px 22px;
+      background: linear-gradient(168deg, rgba(38, 24, 72, 0.94), rgba(18, 12, 37, 0.97));
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
       box-shadow:
-        0 24px 70px rgba(0, 0, 0, 0.45),
-        0 0 0 1px rgba(255, 255, 255, 0.08) inset,
-        0 0 50px rgba(255, 93, 143, 0.25);
+        0 26px 70px rgba(0, 0, 0, 0.58),
+        0 0 42px rgba(255, 118, 177, 0.24);
+      overflow: hidden;
     }
 
     .progress {
@@ -72,450 +67,497 @@
       margin-bottom: 18px;
     }
 
-    .seg {
-      height: 5px;
+    .progress span {
+      height: 6px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
-      overflow: hidden;
-      transition: transform 0.25s ease;
+      cursor: pointer;
     }
 
-    .seg.active {
-      transform: scaleY(1.25);
-      background: linear-gradient(90deg, #ffe66d, #ff5d8f, #00f5d4);
-      box-shadow: 0 0 10px rgba(255, 158, 0, 0.7);
+    .progress span.done {
+      background: rgba(255, 209, 102, 0.72);
     }
 
-    .seg.done {
-      background: rgba(255, 255, 255, 0.65);
+    .progress span.active {
+      background: linear-gradient(90deg, #ff7eb3, #ffd166, #60d3ff);
+      box-shadow: 0 0 12px rgba(255, 190, 115, 0.8);
     }
 
-    .pill {
-      display: inline-flex;
+    .top-row {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      padding: 6px 12px;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 14px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 93, 143, 0.32), rgba(255, 158, 0, 0.32));
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff3b0;
-      margin-bottom: 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(90deg, #ff5e8e, #ff9966);
+      box-shadow: 0 6px 20px rgba(255, 94, 142, 0.38);
     }
 
-    .photo-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 20px;
-      overflow: hidden;
-      margin-bottom: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: radial-gradient(circle at 20% 20%, rgba(255, 93, 143, 0.45), rgba(0, 187, 249, 0.25) 55%, rgba(20, 14, 42, 0.9));
-      display: grid;
-      place-items: center;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-placeholder {
-      text-align: center;
-      padding: 14px;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .photo-placeholder span {
-      display: block;
-      font-size: 28px;
-      margin-bottom: 4px;
+    .mini-art {
+      width: 118px;
+      height: 76px;
+      flex-shrink: 0;
+      overflow: visible;
     }
 
     h1 {
-      margin: 0 0 10px;
-      font-size: clamp(24px, 6vw, 31px);
+      font-size: clamp(28px, 7.2vw, 35px);
       line-height: 1.12;
-      background: linear-gradient(90deg, #ffffff, #ffd166, #ff8fab, #9bf6ff);
+      font-weight: 850;
+      background: linear-gradient(95deg, #fff099, #ffc2e2, #ffffff);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      margin-bottom: 14px;
     }
 
-    p {
-      margin: 0;
-      font-size: 15.5px;
-      line-height: 1.62;
+    .copy {
+      font-size: 17.5px;
+      line-height: 1.56;
       color: var(--muted);
-    }
-
-    .choices {
-      display: flex;
-      gap: 12px;
-      margin-top: 18px;
-      min-height: 48px;
+      min-height: 195px;
       position: relative;
+      z-index: 2;
     }
 
-    .choice-btn {
-      flex: 1;
-      border: 0;
-      border-radius: 16px;
-      padding: 13px 16px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    .polaroid-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
     }
 
-    .yes-btn {
-      color: #1b0b2e;
-      background: linear-gradient(135deg, #ffe66d, #ff9e00, #ff5d8f);
-      box-shadow: 0 10px 28px rgba(255, 93, 143, 0.45);
+    .polaroid {
+      width: 162px;
+      background: #fff9f5;
+      padding: 7px 7px 16px;
+      border-radius: 6px;
+      transform: rotate(5deg);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      animation: floatCard 3.6s ease-in-out infinite;
     }
 
-    .no-btn {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+    .polaroid svg {
+      width: 100%;
+      height: 98px;
+      border-radius: 3px;
+      display: block;
     }
 
-    .celebration {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(255, 230, 109, 0.22), rgba(255, 93, 143, 0.28));
-      border: 1px solid rgba(255, 230, 109, 0.5);
-      color: #fff8d6;
-      font-weight: 600;
-      display: none;
+    @keyframes floatCard {
+      0%, 100% { transform: rotate(5deg) translateY(0); }
+      50% { transform: rotate(3deg) translateY(-4px); }
     }
 
-    .footer {
+    .sway {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: swayAnim 2.8s ease-in-out infinite;
+    }
+    .pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: popAnim 2.2s ease-in-out infinite;
+    }
+    .bob {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: bobAnim 2.7s ease-in-out infinite;
+    }
+
+    @keyframes swayAnim {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+    @keyframes popAnim {
+      0%, 100% { transform: scale(0.8); opacity: 0.6; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    @keyframes bobAnim {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .nav-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 22px;
+      margin-top: 8px;
+      position: relative;
+      z-index: 3;
     }
 
-    .nav-btn {
+    button {
       border: 0;
-      border-radius: 16px;
-      padding: 12px 18px;
-      font-size: 14.5px;
-      font-weight: 700;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      transition: transform 0.18s ease, opacity 0.18s ease;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .nav-btn:active { transform: scale(0.96); }
+    button:active { transform: scale(0.96); }
 
-    .back-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+    .btn-back {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
+    .btn-back:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    .back-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
+    .btn-next {
+      background: linear-gradient(90deg, #ff6b9d, #ff9f1c);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 123, 41, 0.45);
     }
 
     .counter {
-      font-size: 13px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.75);
+      font-size: 15px;
+      font-weight: 700;
     }
 
-    .next-btn {
-      background: linear-gradient(135deg, #ff5d8f, #ff9e00);
+    .choice-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 12px 0 18px;
+    }
+
+    .choice-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(90deg, #ff6b9d, #ff9f1c);
       color: #fff;
-      box-shadow: 0 8px 24px rgba(255, 93, 143, 0.4);
+      padding: 13px 30px;
+      box-shadow: 0 8px 24px rgba(255, 123, 41, 0.5);
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 13px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .answer-msg {
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #ffd97d;
+      font-weight: 700;
+      min-height: 52px;
     }
   </style>
 </head>
 <body>
   <canvas id="sparkles"></canvas>
 
-  <main class="deck">
+  <main class="card">
     <div class="progress" id="progress"></div>
-    <div class="pill" id="pill"></div>
 
-    <div class="photo-frame" id="photoFrame">
-      <img id="slidePhoto" alt="Memory photo" />
-      <div class="photo-placeholder" id="photoFallback" hidden>
-        <span id="fallbackEmoji">✨</span>
-        Add <strong id="fallbackName"></strong> to your repo
+    <div class="top-row">
+      <div class="badge" id="badge"></div>
+      <div id="topArt"></div>
+    </div>
+
+    <h1 id="heading"></h1>
+    <p class="copy" id="copy"></p>
+
+    <div class="polaroid-wrap">
+      <figure class="polaroid" id="polaroidArt"></figure>
+    </div>
+
+    <div class="choice-box" id="choiceBox" style="display: none;">
+      <div class="choice-buttons">
+        <button class="btn-yes" id="yesBtn" type="button">YES</button>
+        <button class="btn-no" id="noBtn" type="button">NO</button>
       </div>
+      <div class="answer-msg" id="answerMsg"></div>
     </div>
 
-    <h1 id="title"></h1>
-    <p id="body"></p>
-
-    <div class="choices" id="choices" hidden>
-      <button class="choice-btn yes-btn" id="yesBtn" type="button">YES</button>
-      <button class="choice-btn no-btn" id="noBtn" type="button">NO</button>
-    </div>
-
-    <div class="celebration" id="celebration">
-      Yay! Our forever story is officially renewed for the new year, K-Sam. ✨💖
-    </div>
-
-    <div class="footer">
-      <button class="nav-btn back-btn" id="backBtn" type="button">Back</button>
-      <div class="counter" id="counter">1 / 8</div>
-      <button class="nav-btn next-btn" id="nextBtn" type="button">Next</button>
+    <div class="nav-row">
+      <button class="btn-back" id="backBtn" type="button">Back</button>
+      <span class="counter" id="counter">1 / 8</span>
+      <button class="btn-next" id="nextBtn" type="button">Next</button>
     </div>
   </main>
 
   <script>
     const slides = [
       {
-        pill: "SLIDE 1 • NEW YEAR",
-        title: "Happy New Year, K-Sam",
-        body: "Even though miles still separate us and we haven't had our first real hug yet, entering a brand-new year with you in my corner makes every single day feel brighter, warmer, and worth looking forward to.",
-        photo: "photos/slide1.jpg",
-        emoji: "🎆"
+        badge: "SLIDE 1 • NEW YEAR",
+        heading: "Happy New Year, K-Sam",
+        copy: "Even though miles still separate us and we haven't had our first real hug yet, entering a brand-new year with you in my corner makes every single day feel brighter, warmer, and worth looking forward to.",
+        colors: ["#ff7eb3", "#ffd166", "#60d3ff"],
+        isFinal: false
       },
       {
-        pill: "SLIDE 2 • DEEP GRATITUDE",
-        title: "Thank you for your patience and heart",
-        body: "I am endlessly grateful for the way you listen without judging me, for the gentleness in your voice when my thoughts get loud, and for making me feel genuinely valued even through a phone screen.",
-        photo: "photos/slide2.jpg",
-        emoji: "🫶"
+        badge: "SLIDE 2 • DEEP GRATITUDE",
+        heading: "Thank you for your patience and heart",
+        copy: "I am endlessly grateful for the way you listen without judging me, for the gentleness in your voice when my thoughts get loud, and for making me feel genuinely valued even through a phone screen.",
+        colors: ["#ff9f1c", "#ff5e8e", "#c77dff"],
+        isFinal: false
       },
       {
-        pill: "SLIDE 3 • EVERYDAY MAGIC",
-        title: "Seven months of turning chats into home",
-        body: "Thank you for every random meme, every long late-night talk that stretches past what we planned, and every small check-in that reminds me I'm never truly alone in this long-distance story.",
-        photo: "photos/slide3.jpg",
-        emoji: "🌙"
+        badge: "SLIDE 3 • EVERYDAY MAGIC",
+        heading: "Seven months of turning chats into home",
+        copy: "Thank you for every random meme, every long late-night talk that stretches past what we planned, and every small check-in that reminds me I'm never truly alone in this long-distance story.",
+        colors: ["#60d3ff", "#b8f2e6", "#ff7eb3"],
+        isFinal: false
       },
       {
-        pill: "SLIDE 4 • OUR TIMELINE",
-        title: "May 6, May 18, and all our tomorrows",
-        body: "We crossed paths online on May 6, our love anniversary started on May 18, and I thank the universe every day that my favorite chapter of this year turned into the foundation for next year and forever.",
-        photo: "photos/slide4.jpg",
-        emoji: "📅"
+        badge: "SLIDE 4 • OUR TIMELINE",
+        heading: "May 6, May 18, and all our tomorrows",
+        copy: "We crossed paths online on May 6, our love anniversary started on May 18, and I thank the universe every day that my favorite chapter of this year turned into the foundation for next year and forever.",
+        colors: ["#ffd166", "#f78c6b", "#9b5de5"],
+        isFinal: false
       },
       {
-        pill: "SLIDE 5 • TEASING TIME",
-        title: "The 18th midnight sleepover",
-        body: "Every month on the 18th is our love anniversary, yet somehow your sleep schedule acts like midnight doesn't exist while I'm wide awake holding my wish, only for you to show up in the morning looking all innocent.",
-        photo: "photos/slide5.jpg",
-        emoji: "😴"
+        badge: "SLIDE 5 • TEASING TIME",
+        heading: "The 18th midnight sleepover",
+        copy: "Every month on the 18th is our love anniversary, yet somehow your sleep schedule acts like midnight doesn't exist while I'm wide awake holding my wish, only for you to show up in the morning looking all innocent.",
+        colors: ["#ff6b9d", "#ffc6ff", "#ffd166"],
+        isFinal: false
       },
       {
-        pill: "SLIDE 6 • HALL OF FAME",
-        title: "Once in seven months is still iconic",
-        body: "Out of all seven months we've celebrated our love anniversary, you beat me to 12:00 AM literally once—and honestly, I'm still grateful for that one miracle while hoping the new year brings a sequel, K-Sam.",
-        photo: "photos/slide6.jpg",
-        emoji: "🏆"
+        badge: "SLIDE 6 • HALL OF FAME",
+        heading: "Once in seven months is still iconic",
+        copy: "Out of all seven months we've celebrated our love anniversary, you beat me to 12:00 AM literally once—and honestly, I'm still grateful for that one miracle while hoping the new year brings a sequel, K-Sam.",
+        colors: ["#00bbf9", "#fee440", "#f15bb5"],
+        isFinal: false
       },
       {
-        pill: "SLIDE 7 • NEXT YEAR GOALS",
-        title: "Growing stronger into next year",
-        body: "Thank you for staying through the busy days, the distance, and my teasing; next year I want even more laughter, bigger dreams, faster midnight wishes on the 18th, and the day we finally meet in person.",
-        photo: "photos/slide7.jpg",
-        emoji: "🚀"
+        badge: "SLIDE 7 • NEXT YEAR GOALS",
+        heading: "Growing stronger into next year",
+        copy: "Thank you for staying through the busy days, the distance, and my teasing; next year I want even more laughter, bigger dreams, faster midnight wishes on the 18th, and the day we finally meet in person.",
+        colors: ["#ff99c8", "#fcf6bd", "#a9def9"],
+        isFinal: false
       },
       {
-        pill: "SLIDE 8 • FINAL QUESTION",
-        title: "Will you be mine forever, K-Sam?",
-        body: "After all the gratitude, memories, and love anniversaries we've shared, tell me—are you ready to walk into next year and forever right beside me?",
-        photo: "photos/slide8.jpg",
-        emoji: "💍",
+        badge: "SLIDE 8 • FINAL QUESTION",
+        heading: "Will you be mine forever, K-Sam?",
+        copy: "After all the gratitude, memories, and love anniversaries we've shared, tell me—are you ready to walk into next year and forever right beside me?",
+        colors: ["#ffd166", "#ff5e8e", "#60d3ff"],
         isFinal: true
       }
     ];
 
-    let index = 0;
-    let noDodges = 0;
+    let idx = 0;
+    let answeredYes = false;
 
     const progressEl = document.getElementById("progress");
-    const pillEl = document.getElementById("pill");
-    const photoEl = document.getElementById("slidePhoto");
-    const fallbackEl = document.getElementById("photoFallback");
-    const fallbackEmojiEl = document.getElementById("fallbackEmoji");
-    const fallbackNameEl = document.getElementById("fallbackName");
-    const titleEl = document.getElementById("title");
-    const bodyEl = document.getElementById("body");
-    const choicesEl = document.getElementById("choices");
+    const badgeEl = document.getElementById("badge");
+    const topArtEl = document.getElementById("topArt");
+    const headingEl = document.getElementById("heading");
+    const copyEl = document.getElementById("copy");
+    const polaroidArtEl = document.getElementById("polaroidArt");
+    const choiceBoxEl = document.getElementById("choiceBox");
+    const answerMsgEl = document.getElementById("answerMsg");
     const yesBtn = document.getElementById("yesBtn");
     const noBtn = document.getElementById("noBtn");
-    const celebrationEl = document.getElementById("celebration");
     const backBtn = document.getElementById("backBtn");
     const nextBtn = document.getElementById("nextBtn");
     const counterEl = document.getElementById("counter");
 
-    // Sparkles & burst canvas
-    const canvas = document.getElementById("sparkles");
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    function makeTopSVG(colors) {
+      const [c1, c2, c3] = colors;
+      return `
+        <svg class="mini-art" viewBox="0 0 140 86" xmlns="http://www.w3.org/2000/svg">
+          <g class="sway">
+            <line x1="22" y1="0" x2="22" y2="14" stroke="#ffd166" stroke-width="2"/>
+            <rect x="13" y="14" width="18" height="24" rx="9" fill="${c1}"/>
+          </g>
+          <g class="pop">
+            <path d="M108 10 V36 M95 23 H121 M99 14 L117 32 M117 14 L99 32" stroke="${c2}" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <g class="bob">
+            <circle cx="62" cy="48" r="10" fill="#ffd6ba"/>
+            <path d="M51 78 Q54 58 62 58 Q70 58 73 78 Z" fill="#5bc0eb"/>
+            <circle cx="88" cy="50" r="9.5" fill="#ffe0cc"/>
+            <path d="M78 78 Q81 60 88 60 Q95 60 98 78 Z" fill="${c1}"/>
+            <circle cx="75" cy="44" r="4" fill="${c3}"/>
+          </g>
+        </svg>
+      `;
     }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
 
-    function seedSparkles() {
-      particles = Array.from({ length: 65 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: 1.5 + Math.random() * 3.5,
-        vy: 0.25 + Math.random() * 0.7,
-        vx: (Math.random() - 0.5) * 0.4,
-        phase: Math.random() * Math.PI * 2,
-        hue: [48, 335, 190, 280][Math.floor(Math.random() * 4)],
-        burst: false,
-        life: 1
-      }));
+    function makePolaroidSVG(colors, i) {
+      const [c1, c2, c3] = colors;
+      return `
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="55%" stop-color="${c2}"/>
+              <stop offset="100%" stop-color="${c3}"/>
+            </linearGradient>
+          </defs>
+          <rect width="220" height="130" fill="url(#g${i})"/>
+          <path d="M0 18 Q55 32 110 18 T220 18" fill="none" stroke="#fff9e6" stroke-width="2.2"/>
+          <circle cx="42" cy="24" r="4.5" fill="#fff3b0"/>
+          <circle cx="110" cy="26" r="4.5" fill="#ffccd5"/>
+          <circle cx="176" cy="22" r="4.5" fill="#caf0f8"/>
+          <g class="bob">
+            <circle cx="94" cy="74" r="14" fill="#ffd6ba"/>
+            <path d="M77 124 Q81 88 94 88 Q107 88 111 124 Z" fill="#2c193d"/>
+            <circle cx="126" cy="76" r="13.5" fill="#ffe0cc"/>
+            <path d="M112 124 Q116 90 126 90 Q136 90 140 124 Z" fill="#ff5e8e"/>
+          </g>
+          <text x="184" y="112" font-size="20" fill="#fff">✨</text>
+        </svg>
+      `;
     }
-    seedSparkles();
 
-    function spawnBurst(count = 70) {
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 2 + Math.random() * 7;
-        particles.push({
-          x: cx,
-          y: cy,
-          r: 2.5 + Math.random() * 4,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.5,
-          phase: Math.random() * Math.PI * 2,
-          hue: [48, 335, 190, 280, 15][Math.floor(Math.random() * 5)],
-          burst: true,
-          life: 1
+    function renderProgress() {
+      progressEl.innerHTML = "";
+      slides.forEach((_, i) => {
+        const bar = document.createElement("span");
+        if (i < idx) bar.className = "done";
+        if (i === idx) bar.className = "active";
+        bar.addEventListener("click", () => {
+          idx = i;
+          render();
         });
-      }
+        progressEl.appendChild(bar);
+      });
     }
-
-    function drawStar(x, y, r, alpha, hue) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.globalAlpha = Math.max(0, alpha);
-      ctx.fillStyle = `hsl(${hue}, 100%, 78%)`;
-      ctx.shadowColor = `hsl(${hue}, 100%, 70%)`;
-      ctx.shadowBlur = 12;
-      ctx.beginPath();
-      for (let i = 0; i < 4; i++) {
-        const rot = (i * Math.PI) / 2;
-        ctx.lineTo(Math.cos(rot) * r * 1.9, Math.sin(rot) * r * 1.9);
-        ctx.lineTo(Math.cos(rot + Math.PI / 4) * r * 0.55, Math.sin(rot + Math.PI / 4) * r * 0.55);
-      }
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function loop() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter((p) => !p.burst || p.life > 0);
-      for (const p of particles) {
-        p.phase += 0.06;
-        if (p.burst) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.12;
-          p.life -= 0.015;
-          drawStar(p.x, p.y, p.r, p.life, p.hue);
-        } else {
-          p.y -= p.vy;
-          p.x += p.vx + Math.sin(p.phase) * 0.25;
-          if (p.y < -20) {
-            p.y = canvas.height + 20;
-            p.x = Math.random() * canvas.width;
-          }
-          const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(p.phase));
-          drawStar(p.x, p.y, p.r, twinkle, p.hue);
-        }
-      }
-      requestAnimationFrame(loop);
-    }
-    loop();
 
     function render() {
-      const s = slides[index];
-      progressEl.innerHTML = slides
-        .map((_, i) => `<div class="seg ${i === index ? "active" : i < index ? "done" : ""}"></div>`)
-        .join("");
+      const s = slides[idx];
+      badgeEl.textContent = s.badge;
+      headingEl.textContent = s.heading;
+      copyEl.textContent = s.copy;
+      topArtEl.innerHTML = makeTopSVG(s.colors);
+      polaroidArtEl.innerHTML = makePolaroidSVG(s.colors, idx);
+      counterEl.textContent = `${idx + 1} / ${slides.length}`;
 
-      pillEl.textContent = s.pill;
-      titleEl.textContent = s.title;
-      bodyEl.textContent = s.body;
-      counterEl.textContent = `${index + 1} / ${slides.length}`;
+      choiceBoxEl.style.display = s.isFinal ? "flex" : "none";
+      nextBtn.style.display = s.isFinal ? "none" : "inline-block";
+      backBtn.disabled = idx === 0;
 
-      fallbackEl.hidden = true;
-      photoEl.style.display = "block";
-      photoEl.onload = () => {
-        fallbackEl.hidden = true;
-        photoEl.style.display = "block";
-      };
-      photoEl.onerror = () => {
-        photoEl.style.display = "none";
-        fallbackEl.hidden = false;
-        fallbackEmojiEl.textContent = s.emoji;
-        fallbackNameEl.textContent = s.photo;
-      };
-      photoEl.src = s.photo;
+      if (s.isFinal && answeredYes) {
+        noBtn.style.display = "none";
+        answerMsgEl.textContent = "Yay! Our forever story is officially renewed for the new year, K-Sam.";
+      } else if (s.isFinal) {
+        noBtn.style.display = "inline-block";
+        answerMsgEl.textContent = "";
+      }
 
-      choicesEl.hidden = !s.isFinal;
-      celebrationEl.style.display = "none";
-      backBtn.disabled = index === 0;
-      nextBtn.style.visibility = s.isFinal ? "hidden" : "visible";
+      renderProgress();
     }
 
+    yesBtn.addEventListener("click", () => {
+      answeredYes = true;
+      noBtn.style.display = "none";
+      answerMsgEl.textContent = "Yay! Our forever story is officially renewed for the new year, K-Sam.";
+      burstSparkles(45);
+    });
+
+    noBtn.addEventListener("click", () => {
+      answerMsgEl.textContent = "Nice try—midnight wishes say try YES again ✨";
+    });
+
     backBtn.addEventListener("click", () => {
-      if (index > 0) {
-        index--;
+      if (idx > 0) {
+        idx--;
         render();
       }
     });
 
     nextBtn.addEventListener("click", () => {
-      if (index < slides.length - 1) {
-        index++;
-        spawnBurst(14);
+      if (idx < slides.length - 1) {
+        idx++;
         render();
       }
     });
 
-    yesBtn.addEventListener("click", () => {
-      celebrationEl.style.display = "block";
-      noBtn.style.display = "none";
-      yesBtn.style.transform = "scale(1.04)";
-      spawnBurst(110);
-    });
+    render();
 
-    function dodgeNo() {
-      noDodges++;
-      const dx = (Math.random() - 0.5) * 140;
-      const dy = (Math.random() - 0.5) * 60;
-      const scale = Math.max(0.55, 1 - noDodges * 0.08);
-      noBtn.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
-      yesBtn.style.transform = `scale(${Math.min(1.18, 1 + noDodges * 0.03)})`;
+    /* Sparkle canvas */
+    const canvas = document.getElementById("sparkles");
+    const ctx = canvas.getContext("2d");
+    const palette = ["#ffd166", "#ff6b9d", "#60d3ff", "#c77dff", "#ffffff"];
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function spawnParticle(burst = false) {
+      return {
+        x: burst ? canvas.width * (0.3 + Math.random() * 0.4) : Math.random() * canvas.width,
+        y: burst ? canvas.height * (0.4 + Math.random() * 0.3) : Math.random() * canvas.height,
+        r: burst ? 2.5 + Math.random() * 4 : 1.5 + Math.random() * 3.2,
+        vy: burst ? -2.2 + Math.random() * 4.4 : 0.35 + Math.random() * 0.85,
+        vx: burst ? -2.4 + Math.random() * 4.8 : (Math.random() - 0.5) * 0.5,
+        alpha: 1,
+        life: burst ? 70 : Infinity,
+        delta: 0.014 + Math.random() * 0.025,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      };
     }
 
-    noBtn.addEventListener("pointerenter", dodgeNo);
-    noBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      dodgeNo();
-    });
+    particles = Array.from({ length: 85 }, () => spawnParticle(false));
 
-    render();
+    function burstSparkles(n) {
+      for (let i = 0; i < n; i++) particles.push(spawnParticle(true));
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.y -= p.vy;
+        p.x += p.vx;
+        if (Number.isFinite(p.life)) {
+          p.life--;
+          p.alpha = Math.max(0, p.life / 70);
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+        } else {
+          p.alpha += p.delta;
+          if (p.alpha <= 0.15 || p.alpha >= 1) p.delta *= -1;
+          if (p.y < -12) {
+            p.y = canvas.height + 12;
+            p.x = Math.random() * canvas.width;
+          }
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
   </script>
 </body>
 </html>
